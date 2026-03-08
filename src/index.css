@@ -1,0 +1,130 @@
+/* ═══════════════════════════════════════════════════════════
+   SR TECHNOLOGY — Professional Clean Design System
+   Fonts: Inter
+═══════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ─────────────────── Design Tokens ─────────────────── */
+:root {
+  --primary:       #f97316; /* Orange 500 */
+  --primary-dark:  #ea580c; /* Orange 600 */
+  --primary-light: #ffedd5; /* Orange 100 */
+  --primary-glow:  rgba(249, 115, 22, 0.15);
+
+  --accent:        #f43f5e; /* Rose 500 */
+  --accent-light:  #ffe4e6; /* Rose 100 */
+
+  --gold:          #eab308; /* Yellow 500 */
+  --gold-light:    #fef08a;
+
+  --success:       #10b981;
+  --success-light: #d1fae5;
+  --danger:        #ef4444;
+  --danger-light:  #fee2e2;
+  --danger-dark:   #b91c1c;
+
+  /* Backgrounds */
+  --bg-base:     #fff7ed; /* Orange 50 */
+  --bg-surface:  #ffedd5; /* Orange 100 */
+  --bg-card:     #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-glass:    rgba(255, 255, 255, 0.85);
+
+  /* Borders */
+  --border:       #e7e5e4; /* Stone 200 */
+  --border-hover: #d6d3d1; /* Stone 300 */
+  --border-focus: #f97316; /* Orange 500 */
+
+  /* Text */
+  --text-primary:   #1c1917; /* Stone 900 */
+  --text-secondary: #57534e; /* Stone 600 */
+  --text-muted:     #78716c; /* Stone 500 */
+  --text-accent:    #ea580c; /* Orange 600 */
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+
+  /* Shadows */
+  --shadow-sm:   0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md:   0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.025);
+  --shadow-lg:   0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.025);
+  --shadow-glow: 0 0 15px rgba(249, 115, 22, 0.15);
+
+  /* Transitions */
+  --transition:        0.2s ease;
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Fonts */
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+}
+
+/* ─────────────────── Reset ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─────────────────── Background ──────────────────── */
+/* Simple modern background to replace the complex elements */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.2) 0%, transparent 60%),
+              radial-gradient(circle at bottom left, rgba(244, 63, 94, 0.15) 0%, transparent 60%);
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* SR TECHNOLOGY stroke watermark */
+body::before {
+  content: 'SR TECHNOLOGY';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 9vw, 150px);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 3px rgba(249, 115, 22, 0.25);
+  pointer-events: none;
+  z-index: -1;
+  user-select: none;
+}
+
+/* ─────────────────── Layout ──────────────────── */
+#root { position: relative; z-index: 10; }
+
+/* ─────────────────── Scrollbar ───────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ─────────────────── Utility ─────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  clip: rect(0,0,0,0); overflow: hidden;
+}
