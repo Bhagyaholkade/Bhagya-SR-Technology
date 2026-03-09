@@ -70,7 +70,7 @@ export default function StudentModal({ mode, student, onClose, onSubmit }) {
     setTimeout(() => {
       onSubmit({ ...form, age: +form.age });
       setSubmitting(false);
-      onClose();
+      // Parent (App.jsx) closes the modal via setModal(null) inside handleModalSubmit
     }, 300);
   };
 

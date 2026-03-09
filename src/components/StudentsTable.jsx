@@ -38,7 +38,7 @@ function SortIcon({ col, sortConfig }) {
     : <ChevronDown size={13} className={`${styles.sortIcon} ${styles.sortActive}`} />;
 }
 
-export default function StudentsTable({ students, loading, onEdit, onDelete, onAdd }) {
+export default function StudentsTable({ students, loading, onEdit, onDelete, onAdd, onExportFiltered }) {
   const [search, setSearch] = useState("");
   const [sortConfig, setSortConfig] = useState({ key: "name", dir: "asc" });
   const [page, setPage] = useState(1);
@@ -103,6 +103,17 @@ export default function StudentsTable({ students, loading, onEdit, onDelete, onA
             </button>
           )}
         </div>
+        {/* Export filtered button — visible when search is active */}
+        {search && onExportFiltered && (
+          <button
+            id="export-filtered-btn"
+            className={styles.exportFilteredBtn}
+            onClick={() => onExportFiltered(sorted)}
+            title={`Export ${sorted.length} filtered result${sorted.length !== 1 ? "s" : ""} to Excel`}
+          >
+            📊 Export ({sorted.length})
+          </button>
+        )}
         <button id="add-student-btn" className={styles.addBtn} onClick={onAdd}>
           <Plus size={16} /> Add Student
         </button>
@@ -111,9 +122,9 @@ export default function StudentsTable({ students, loading, onEdit, onDelete, onA
       {/* ─── Results info ─── */}
       <div className={styles.info}>
         {search ? (
-          <span>Showing <strong>{sorted.length}</strong> result{sorted.length !== 1 ? "s" : ""} for "<em>{search}</em>"</span>
+          <span>Showing <strong>{sorted.length}</strong> result{sorted.length !== 1 ? "s" : ""} for "<em>{search}</em>" — <span className={styles.infoHint}>📊 Export button exports this filtered view</span></span>
         ) : (
-          <span><strong>{students.length}</strong> total students</span>
+          <span><strong>{students.length}</strong> total students — use Navbar export for full data</span>
         )}
       </div>
 

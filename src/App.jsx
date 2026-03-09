@@ -48,15 +48,17 @@ export default function App() {
   };
 
   const handleExport = () => {
-    exportToExcel(students);
-    addToast(`Exported ${students.length} students to Excel`);
+    exportToExcel(students, "all_students");
+    addToast(`📊 Exported all ${students.length} students to Excel`);
+  };
+
+  const handleExportFiltered = (filteredStudents) => {
+    exportToExcel(filteredStudents, "filtered_students");
+    addToast(`📊 Exported ${filteredStudents.length} filtered student${filteredStudents.length !== 1 ? "s" : ""} to Excel`);
   };
 
   return (
     <>
-      {/* Clean Background System */}
-      <div className="bg-noise" aria-hidden="true" />
-
       <Navbar studentCount={students.length} onExport={handleExport} />
 
       <main className="main">
@@ -91,6 +93,7 @@ export default function App() {
           onAdd={handleAdd}
           onEdit={handleEdit}
           onDelete={handleDelete}
+          onExportFiltered={handleExportFiltered}
         />
 
         {/* ── Footer branding ── */}
