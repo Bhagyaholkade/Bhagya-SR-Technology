@@ -48,7 +48,10 @@ export default function App() {
   };
 
   const handleExport = () => {
-    exportToExcel(students, "all_students");
+    const sorted = [...students].sort((a, b) =>
+      a.name.toLowerCase().localeCompare(b.name.toLowerCase())
+    );
+    exportToExcel(sorted, "all_students");
     addToast(`📊 Exported all ${students.length} students to Excel`);
   };
 
